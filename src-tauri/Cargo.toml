@@ -1,0 +1,36 @@
+[package]
+name = "femtotemplate"
+version = "0.1.0"
+description = "__APP_DESC__"
+license = "AGPL-3.0-or-later"
+repository = "https://github.com/__APP_REPO_PATH__"
+edition = "2021"
+rust-version = "1.77.2"
+
+# The library the desktop (and any future mobile) binary shares. The lib name is
+# generic on purpose, so renaming the app never touches Rust module paths.
+[lib]
+name = "app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Desktop-only plugins: window state + single-instance focus + auto-update.
+[target."cfg(not(any(target_os = \"android\", target_os = \"ios\")))".dependencies]
+tauri-plugin-single-instance = "2"
+tauri-plugin-window-state = "2"
+tauri-plugin-updater = "2"
+tauri-plugin-process = "2"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

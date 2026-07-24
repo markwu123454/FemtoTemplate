@@ -1,0 +1,28 @@
+{
+  "name": "femtotemplate",
+  "version": "0.1.0",
+  "description": "__APP_DESC__",
+  "type": "module",
+  "repository": "https://github.com/__APP_REPO_PATH__",
+  "license": "AGPL-3.0-or-later",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "tauri": "tauri",
+    "app:dev": "tauri dev",
+    "app:build": "tauri build",
+    "icons": "node scripts/make-icon.mjs && tauri icon src-tauri/icons/source.png"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.2.0",
+    "@tauri-apps/plugin-process": "^2.2.0",
+    "@tauri-apps/plugin-updater": "^2.3.0"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^5.0.3",
+    "@tauri-apps/cli": "^2.2.0",
+    "svelte": "^5.16.0",
+    "vite": "^6.0.7"
+  }
+}
